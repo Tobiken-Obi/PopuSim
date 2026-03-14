@@ -1,0 +1,76 @@
+<div class="app-layout">
+  <header class="app-header">
+    <h1>PopulationSim</h1>
+    <span class="subtitle">Life Simulator</span>
+    <button
+      class="btn-toggle-panel"
+      (click)="sidePanelOpen = !sidePanelOpen"
+      [title]="sidePanelOpen ? 'Close side panel' : 'Open side panel'"
+    >
+      {{ sidePanelOpen ? 'Hide Citizen/Location list' : 'Show Citizen/Location list' }}
+    </button>
+  </header>
+
+  <main class="app-main">
+    <!-- Side panel (citizen list / location list) -->
+    <aside class="side-panel" [class.collapsed]="!sidePanelOpen">
+      <div class="side-panel-inner">
+        <div class="tab-bar">
+          <button
+            class="tab-btn"
+            [class.active]="activeTab === 'citizens'"
+            (click)="activeTab = 'citizens'"
+          >
+            Citizens
+          </button>
+          <button
+            class="tab-btn"
+            [class.active]="activeTab === 'locations'"
+            (click)="activeTab = 'locations'"
+          >
+            Locations
+          </button>
+        </div>
+        <div class="tab-content">
+          @if (activeTab === 'citizens') {
+            <app-citizen-list (citizenSelected)="onCitizenClicked($event)" />
+          }
+          @if (activeTab === 'locations') {
+            <app-location-list (locationSelected)="onLocationClicked($event)" />
+          }
+        </div>
+      </div>
+    </aside>
+
+    <section class="map-section">
+      <app-map
+        (citizenClicked)="onCitizenClicked($event)"
+        (locationClicked)="onLocationClicked($event)"
+      />
+    </section>
+
+    <aside class="controls-section">
+      <app-controls />
+    </aside>
+  </main>
+</div>
+
+<!-- Citizen editor modal -->
+@if (editingCitizenId !== null) {
+  <app-citizen-editor
+    [citizenId]="editingCitizenId"
+    (saved)="onEditorSaved($event)"
+    (closed)="onEditorClosed()"
+    (deleted)="onEditorDeleted($event)"
+  />
+}
+
+<!-- Location editor modal -->
+@if (editingLocationId !== null) {
+  <app-location-editor
+    [locationId]="editingLocationId"
+    (saved)="onLocationEditorSaved($event)"
+    (closed)="onLocationEditorClosed()"
+    (deleted)="onLocationEditorDeleted($event)"
+  />
+}

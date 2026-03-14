@@ -1,0 +1,16 @@
+<div class="location-list">
+  <h3>Locations ({{ sim.locations().length }})</h3>
+  <div class="list-scroll">
+    @for (loc of sortedLocations(); track loc.id) {
+      <div class="location-row" (click)="onLocationClick(loc.id)">
+        <span class="location-icon">{{ loc.icon }}</span>
+        <div class="location-info">
+          <span class="location-name">{{ loc.name }}</span>
+          <span class="location-coords">({{ loc.coordinates.x | number:'1.0-0' }}, {{ loc.coordinates.y | number:'1.0-0' }})</span>
+        </div>
+        <span class="citizen-count" title="Citizens at this location">{{ citizenCount(loc.id) }}</span>
+        <span class="type-badge {{ typeClass(loc.type) }}">{{ typeLabel(loc.type) }}</span>
+      </div>
+    }
+  </div>
+</div>

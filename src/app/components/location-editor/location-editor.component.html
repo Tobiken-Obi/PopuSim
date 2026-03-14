@@ -1,0 +1,112 @@
+<div class="modal-backdrop" (click)="onClose()">
+  <div class="editor-box" (click)="$event.stopPropagation()">
+    <h3>Edit Location</h3>
+
+    <!-- Basic fields -->
+    <div class="field-row">
+      <label>
+        Icon
+        <div class="icon-picker-wrapper">
+          <button class="icon-display" (click)="showIconPicker = !showIconPicker" type="button">
+            {{ draft.icon }}
+          </button>
+          @if (showIconPicker) {
+            <div class="icon-picker-popup">
+              @for (icon of locationIcons; track icon) {
+                <button
+                  class="icon-option"
+                  [class.selected]="draft.icon === icon"
+                  (click)="selectIcon(icon)"
+                  type="button"
+                >
+                  {{ icon }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </label>
+      <label>
+        Name
+        <input [(ngModel)]="draft.name" class="input" [class.input-error]="nameError" />
+        @if (nameError) {
+          <span class="error-text">{{ nameError }}</span>
+        }
+      </label>
+      <label>
+        Type
+        <select [(ngModel)]="draft.type" class="input">
+          @for (t of locationTypes; track t.value) {
+            <option [value]="t.value">{{ t.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="field-row">
+      <label>
+        X (0–{{ mapSize }})
+        <input
+          type="number"
+          [(ngModel)]="draft.coordinates.x"
+          min="0"
+          [max]="mapSize"
+          class="input"
+          [class.input-error]="coordXError"
+        />
+        @if (coordXError) {
+          <span class="error-text">{{ coordXError }}</span>
+        }
+      </label>
+      <label>
+        Y (0–{{ mapSize }})
+        <input
+          type="number"
+          [(ngModel)]="draft.coordinates.y"
+          min="0"
+          [max]="mapSize"
+          class="input"
+          [class.input-error]="coordYError"
+        />
+        @if (coordYError) {
+          <span class="error-text">{{ coordYError }}</span>
+        }
+      </label>
+    </div>
+
+    <!-- Usage stats -->
+    <div class="usage-stats">
+      <span>Residents: {{ residentCount }}</span>
+      <span>In schedules: {{ scheduledCount }}</span>
+    </div>
+
+    <!-- Actions -->
+    <div class="editor-actions">
+      <button class="btn btn-danger" (click)="showDeleteConfirm = true">Delete Location</button>
+      <div class="right-actions">
+        <button class="btn btn-cancel" (click)="onClose()">Cancel</button>
+        <button class="btn btn-save" (click)="onSave()">Save</button>
+      </div>
+    </div>
+
+    @if (showDeleteConfirm) {
+      <app-confirm-modal
+        title="Delete Location"
+        [message]="'Permanently delete ' + draft.icon + ' ' + draft.name + '? ' + residentCount + ' residents and ' + scheduledCount + ' schedule references will be affected.'"
+        confirmLabel="Delete"
+        (confirmed)="onDeleteConfirmed()"
+        (cancelled)="showDeleteConfirm = false"
+      />
+    }
+
+    @if (showUnsavedConfirm) {
+      <app-confirm-modal
+        title="Unsaved Changes"
+        message="You have unsaved changes. Discard them?"
+        confirmLabel="Discard"
+        (confirmed)="onDiscardConfirmed()"
+        (cancelled)="showUnsavedConfirm = false"
+      />
+    }
+  </div>
+</div>

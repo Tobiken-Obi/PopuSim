@@ -1,0 +1,100 @@
+.location-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #e0e0e0;
+  font-family: monospace;
+}
+
+.location-list h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  padding: 0 4px;
+}
+
+.list-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    transform 0.12s ease;
+}
+.location-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(2px);
+}
+.location-row:active {
+  transform: scale(0.98);
+}
+
+.location-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.location-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.location-name {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.location-coords {
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+.citizen-count {
+  font-size: 11px;
+  opacity: 0.7;
+  min-width: 16px;
+  text-align: center;
+}
+
+.type-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.type-badge.home {
+  background: rgba(78, 204, 163, 0.25);
+  color: #7ee8c7;
+}
+.type-badge.workplace {
+  background: rgba(233, 69, 96, 0.25);
+  color: #ff8a9e;
+}
+.type-badge.infrastructure {
+  background: rgba(245, 166, 35, 0.25);
+  color: #f5c76b;
+}

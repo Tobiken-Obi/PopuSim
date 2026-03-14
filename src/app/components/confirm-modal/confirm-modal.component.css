@@ -1,0 +1,81 @@
+/* ── Entrance animations ──────────────────────────────────────── */
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: backdropFadeIn 0.15s ease-out;
+}
+.modal-box {
+  background: #16213e;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 24px;
+  min-width: 320px;
+  max-width: 420px;
+  color: #e0e0e0;
+  font-family: monospace;
+  animation: modalPopIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.modal-box h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.modal-box p {
+  margin: 0 0 20px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.btn {
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: monospace;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-cancel {
+  background: #0f3460;
+  color: #e0e0e0;
+}
+.btn-cancel:hover {
+  background: #1a4a80;
+}
+.btn-confirm {
+  background: #e94560;
+  color: #fff;
+}
+.btn-confirm:hover {
+  background: #ff6b81;
+}

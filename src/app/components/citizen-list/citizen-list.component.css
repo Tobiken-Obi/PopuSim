@@ -1,0 +1,104 @@
+.citizen-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #e0e0e0;
+  font-family: monospace;
+}
+
+.citizen-list h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  padding: 0 4px;
+}
+
+.list-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.citizen-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    transform 0.12s ease;
+}
+.citizen-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(2px);
+}
+.citizen-row:active {
+  transform: scale(0.98);
+}
+
+.citizen-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.citizen-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.citizen-name {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.citizen-location {
+  font-size: 10px;
+  opacity: 0.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.state-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.state-badge.sleeping {
+  background: rgba(108, 99, 255, 0.25);
+  color: #9d97ff;
+}
+.state-badge.traveling {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+.state-badge.working {
+  background: rgba(233, 69, 96, 0.25);
+  color: #ff8a9e;
+}
+.state-badge.visiting {
+  background: rgba(245, 166, 35, 0.25);
+  color: #f5c76b;
+}
+.state-badge.idle {
+  background: rgba(78, 204, 163, 0.25);
+  color: #7ee8c7;
+}

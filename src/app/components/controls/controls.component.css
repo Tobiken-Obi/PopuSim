@@ -1,0 +1,160 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: #16213e;
+  border-radius: 8px;
+  color: #e0e0e0;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.controls-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: #0f3460;
+  color: #e0e0e0;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: monospace;
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease;
+}
+.btn:hover {
+  background: #1a4a80;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-primary {
+  background: #533483;
+}
+.btn-primary:hover {
+  background: #6b44a8;
+}
+.btn-danger {
+  background: #e94560;
+}
+.btn-danger:hover {
+  background: #ff6b81;
+}
+.btn-success {
+  background: #2d6a4f;
+}
+.btn-success:hover {
+  background: #40916c;
+}
+
+.speed-label {
+  font-size: 13px;
+  font-family: monospace;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.speed-slider {
+  flex: 1;
+  accent-color: #533483;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.25s ease;
+}
+.stat-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.stat-value {
+  font-size: 20px;
+  font-weight: bold;
+  font-family: monospace;
+  transition: color 0.3s ease;
+}
+.stat-label {
+  font-size: 11px;
+  opacity: 0.7;
+  font-family: monospace;
+}
+.stat-card.sleeping .stat-value {
+  color: #6c63ff;
+}
+.stat-card.traveling .stat-value {
+  color: #ffffff;
+}
+.stat-card.working .stat-value {
+  color: #e94560;
+}
+.stat-card.visiting .stat-value {
+  color: #f5a623;
+}
+.stat-card.idle .stat-value {
+  color: #4ecca3;
+}
+
+.legend {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 12px;
+}
+.legend h4 {
+  margin: 0 0 6px 0;
+  font-size: 13px;
+  font-family: monospace;
+}
+.legend hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 8px 0;
+}
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-family: monospace;
+  margin: 4px 0;
+}
+.legend-circle {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.info {
+  font-size: 12px;
+  font-family: monospace;
+  opacity: 0.6;
+}
+.info p {
+  margin: 2px 0;
+}

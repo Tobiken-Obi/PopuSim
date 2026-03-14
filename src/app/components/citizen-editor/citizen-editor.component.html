@@ -1,0 +1,142 @@
+<div class="modal-backdrop" (click)="onClose()">
+  <div class="editor-box" (click)="$event.stopPropagation()">
+    <h3>Edit Citizen</h3>
+
+    <!-- Basic fields -->
+    <div class="field-row">
+      <label>
+        Icon
+        <div class="icon-picker-wrapper">
+          <button class="icon-display" (click)="showIconPicker = !showIconPicker" type="button">
+            {{ draft.icon }}
+          </button>
+          @if (showIconPicker) {
+            <div class="icon-picker-popup">
+              @for (icon of citizenIcons; track icon) {
+                <button
+                  class="icon-option"
+                  [class.selected]="draft.icon === icon"
+                  (click)="selectIcon(icon)"
+                  type="button"
+                >
+                  {{ icon }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </label>
+      <label>
+        First Name
+        <input [(ngModel)]="draft.firstName" class="input" />
+      </label>
+      <label>
+        Last Name
+        <input [(ngModel)]="draft.lastName" class="input" />
+      </label>
+    </div>
+
+    <div class="field-row">
+      <label>
+        Home
+        <select [(ngModel)]="draft.homeId" class="input">
+          @for (loc of allLocations(); track loc.id) {
+            <option [value]="loc.id">{{ loc.icon }} {{ loc.name }}</option>
+          }
+        </select>
+      </label>
+      <div class="status-display">
+        <span class="status-label">Status</span>
+        <span class="live-status-badge {{ liveStatus() }}">{{ stateLabel(liveStatus()) }}</span>
+      </div>
+    </div>
+
+    <!-- Schedule -->
+    <h4>Daily Schedule</h4>
+    <div class="schedule-table">
+      <div class="schedule-header">
+        <span class="col-time">Start</span>
+        <span class="col-loc">Location</span>
+        <span class="col-act">Activity</span>
+        <span class="col-info">Travel</span>
+        <span class="col-info">Spend</span>
+        <span class="col-info">Total</span>
+        <span class="col-btn"></span>
+      </div>
+      @for (entry of draft.schedule; track $index; let i = $index) {
+        <div class="schedule-row" [class.conflict]="isConflict(entry)">
+          <input
+            type="time"
+            [value]="minutesToHHMM(entry.startTime)"
+            (change)="onTimeChange(entry, 'startTime', $any($event.target).value)"
+            class="input time-input"
+          />
+          <select
+            [(ngModel)]="entry.locationId"
+            (ngModelChange)="onLocationChange()"
+            class="input loc-select"
+          >
+            @for (loc of allLocations(); track loc.id) {
+              <option [value]="loc.id">{{ loc.icon }} {{ loc.name }}</option>
+            }
+          </select>
+          <input
+            [(ngModel)]="entry.activity"
+            class="input act-input"
+            list="activity-suggestions"
+          />
+          <span class="col-info info-val">{{ formatDuration(computeTravelTime(entry)) }}</span>
+          <span class="col-info info-val">{{ formatDuration(computeSpendTime(entry)) }}</span>
+          <span class="col-info info-val">{{ formatDuration(computeTotalTime(entry)) }}</span>
+          <button class="btn-icon" (click)="removeEntry(i)" title="Remove entry">
+            &times;
+          </button>
+        </div>
+      }
+      <button class="btn btn-add" (click)="addEntry()">+ Add Entry</button>
+    </div>
+
+    <!-- Activity datalist for autocomplete -->
+    <datalist id="activity-suggestions">
+      @for (act of activitySuggestions(); track act) {
+        <option [value]="act"></option>
+      }
+    </datalist>
+
+    <!-- Actions -->
+    <div class="editor-actions">
+      <button class="btn btn-danger" (click)="showDeleteConfirm = true">Delete Citizen</button>
+      <div class="right-actions">
+        <button class="btn btn-cancel" (click)="onClose()">Cancel</button>
+        <button
+          class="btn btn-save"
+          [disabled]="hasConflicts"
+          [title]="hasConflicts ? 'Fix schedule conflicts before saving' : ''"
+          (click)="onSave()"
+        >
+          Save
+        </button>
+      </div>
+    </div>
+
+    @if (showDeleteConfirm) {
+      <app-confirm-modal
+        title="Delete Citizen"
+        [message]="'Permanently delete ' + draft.firstName + ' ' + draft.lastName + '?'"
+        confirmLabel="Delete"
+        (confirmed)="onDeleteConfirmed()"
+        (cancelled)="showDeleteConfirm = false"
+      />
+    }
+
+    @if (showUnsavedConfirm) {
+      <app-confirm-modal
+        title="Unsaved Changes"
+        message="You have unsaved changes. Discard them?"
+        confirmLabel="Discard"
+        (confirmed)="onDiscardConfirmed()"
+        (cancelled)="showUnsavedConfirm = false"
+      />
+    }
+  </div>
+</div>

@@ -1,0 +1,92 @@
+<div class="controls">
+  <!-- Sim controls -->
+  <div class="controls-row">
+    <button (click)="sim.toggleRunning()" class="btn btn-primary">
+      {{ sim.isRunning() ? 'Pause' : 'Play' }}
+    </button>
+    <button (click)="sim.stepOnce()" [disabled]="sim.isRunning()" class="btn">Step</button>
+    <button (click)="sim.addCitizen()" [disabled]="sim.isRunning()" class="btn btn-success">+ Citizen</button>
+  </div>
+
+  <!-- Speed -->
+  <div class="controls-row">
+    <label class="speed-label">
+      Speed: {{ sim.tickSpeed() }}x
+      <input
+        type="range"
+        min="1"
+        max="60"
+        [value]="sim.tickSpeed()"
+        (input)="onSpeedChange($event)"
+        class="speed-slider"
+      />
+    </label>
+  </div>
+
+  <!-- Export / Import -->
+  <div class="controls-row">
+    <button (click)="sim.exportFile()" [disabled]="sim.isRunning()" class="btn">Export Save File/JSON</button>
+    <button (click)="onImport()" [disabled]="sim.isRunning()" class="btn">Import Save File/JSON</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-value">{{ sim.stats().total }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-card sleeping">
+      <span class="stat-value">{{ sim.stats().sleeping }}</span>
+      <span class="stat-label">Sleeping</span>
+    </div>
+    <div class="stat-card traveling">
+      <span class="stat-value">{{ sim.stats().traveling }}</span>
+      <span class="stat-label">Traveling</span>
+    </div>
+    <div class="stat-card working">
+      <span class="stat-value">{{ sim.stats().working }}</span>
+      <span class="stat-label">Working</span>
+    </div>
+    <div class="stat-card visiting">
+      <span class="stat-value">{{ sim.stats().visiting }}</span>
+      <span class="stat-label">Visiting</span>
+    </div>
+    <div class="stat-card idle">
+      <span class="stat-value">{{ sim.stats().idle }}</span>
+      <span class="stat-label">Idle</span>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <h4>Locations</h4>
+    <div class="legend-row">🏠 Home</div>
+    <div class="legend-row">🏭 Workplace</div>
+    <div class="legend-row">🛒 Infrastructure</div>
+    <hr />
+    <h4>Citizen States</h4>
+    <div class="legend-row">
+      <span class="legend-circle" style="background: #6c63ff"></span> Sleeping
+    </div>
+    <div class="legend-row">
+      <span class="legend-circle" style="background: #ffffff"></span> Traveling
+    </div>
+    <div class="legend-row">
+      <span class="legend-circle" style="background: #e94560"></span> Working
+    </div>
+    <div class="legend-row">
+      <span class="legend-circle" style="background: #f5a623"></span> Visiting
+    </div>
+    <div class="legend-row">
+      <span class="legend-circle" style="background: #4ecca3"></span> Idle
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div class="info">
+    <p>Map: 10km x 10km (0–10 000m)</p>
+    <p>Max speed: 5 km/h</p>
+    <p>1 tick = 1 minute</p>
+    <p>Day {{ sim.simDay() }} — {{ sim.formattedDate() }} {{ sim.formattedTime() }}</p>
+  </div>
+</div>

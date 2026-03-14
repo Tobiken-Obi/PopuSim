@@ -1,0 +1,15 @@
+<div class="citizen-list">
+  <h3>Citizens ({{ sim.citizens().length }})</h3>
+  <div class="list-scroll">
+    @for (c of sortedCitizens(); track c.id) {
+      <div class="citizen-row" (click)="onCitizenClick(c.id)">
+        <span class="citizen-icon">{{ c.icon }}</span>
+        <div class="citizen-info">
+          <span class="citizen-name">{{ c.firstName }} {{ c.lastName }}</span>
+          <span class="citizen-location">{{ currentLocationName(c) }}</span>
+        </div>
+        <span class="state-badge {{ stateClass(c.state) }}">{{ stateLabel(c.state) }}</span>
+      </div>
+    }
+  </div>
+</div>
